@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Our Programs | Power Gym</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<STyle>
+    /* Keyframes for fade + slide */
+@keyframes titleAnimation {
+    0% {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    50% {
+        opacity: 0.5;
+        transform: translateY(10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Apply to all titles (H1, H2) */
+h1, h2 {
+    animation: titleAnimation 1.5s ease-out;
+}
+@keyframes gradientText {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+h1, h2 {
+    background: linear-gradient(90deg, red, rgb(64, 0, 255), rgb(0, 255, 13));
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientText 3s ease infinite;
+}
+h2 {
+    opacity: 0;
+    transform: scale(0.9);
+    animation: fadeZoom 1.2s forwards;
+    animation-delay: 0.3s; /* تأخير بسيط */
+}
+
+@keyframes fadeZoom {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+/* General Body */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background: #111;
+    color: white;
+}
+
+/* Navbar */
+header {
+    background: black;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-buttons a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 18px;
+    margin: 0 6px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+}
+
+.nav-buttons a:hover{
+    background: red;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(255,0,0,0.5);
+}
+
+/* Programs Section */
+.programs {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.programs h2 {
+    font-size: 36px;
+    margin-bottom: 30px;
+}
+
+/* Horizontal layout */
+.programs-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* Program Cards */
+.program-card {
+    background: #1a1a1a;
+    padding: 25px;
+    border-radius: 15px;
+    width: 250px;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+/* Hover effect */
+.program-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(255,0,0,0.4);
+}
+
+/* Buttons inside cards */
+.program-btn {
+    background: transparent;
+    color: red;
+    border: 2px solid red;
+    padding: 10px 22px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 15px;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s, transform 0.2s, box-shadow 0.3s;
+}
+
+.program-btn:hover {
+    background: red;
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255,0,0,0.5);
+}
+
+/* Scroll Animation Visible State */
+.program-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Stagger delay */
+.program-card:nth-child(1).visible { transition-delay: 0.2s; }
+.program-card:nth-child(2).visible { transition-delay: 0.4s; }
+.program-card:nth-child(3).visible { transition-delay: 0.6s; }
+.program-card:nth-child(4).visible { transition-delay: 0.8s; }
+.program-card:nth-child(5).visible { transition-delay: 1s; }
+
+/* Footer */
+footer {
+    padding: 20px;
+    text-align: center;
+    background: black;
+    margin-top: 40px;
+}
+</STyle>
+
+
+<!-- Navbar -->
+<header>
+    <h1>OBLIVION</h1>
+    <nav class="nav-buttons">
+        <a href="gymproject.html">Home</a>
+        <a href="GYMPROGRAMS.html" class="active">Programs</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<!-- Programs Section -->
+<section class="programs">
+    <h2>Our Programs</h2>
+
+    <div class="programs-container">
+        <div class="program-card">
+            <h3>Weight Training</h3>
+            <p>Build strength and muscle</p>
+            <button class="program-btn">View Program</button>
+        </div>
+
+        <div class="program-card">
+            <h3>Cardio</h3>
+            <p>Burn fat and improve stamina</p>
+            <button class="program-btn">View Program</button>
+        </div>
+
+        <div class="program-card">
+            <h3>CrossFit</h3>
+            <p>High intensity workouts</p>
+            <button class="program-btn">View Program</button>
+        </div>
+
+        <div class="program-card">
+            <h3>Yoga & Stretch</h3>
+            <p>Flexibility and relaxation</p>
+            <button class="program-btn">View Program</button>
+        </div>
+
+        <div class="program-card">
+            <h3>HIIT</h3>
+            <p>Burn maximum calories in minimum time</p>
+            <button class="program-btn">View Program</button>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>📍 Fquih Ben Salah, BV Alal Ben Abdellah, Near to the Hospital of ZITOUNA | 📞 06 12 87 38 11</p>
+</footer>
+
+<!-- Scroll Animation JS -->
+<script>
+const cards = document.querySelectorAll('.program-card');
+
+function revealCards() {
+    const triggerBottom = window.innerHeight * 0.85;
+
+    cards.forEach(card => {
+        const cardTop = card.getBoundingClientRect().top;
+
+        if (cardTop < triggerBottom) {
+            card.classList.add('visible');
+        } else {
+            card.classList.remove('visible'); // optional
+        }
+    });
+}
+
+window.addEventListener('scroll', revealCards);
+window.addEventListener('load', revealCards);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>OBLIVION GYM | Complete Weekly Programs</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; background-color: #0a0a0a; color: #f0f0f0; line-height: 1.5; }
+        @keyframes titleAnimation { 0% { opacity: 0; transform: translateY(-20px); } 100% { opacity: 1; transform: translateY(0); } }
+        h1, h2 { animation: titleAnimation 1.5s ease-out; }
+        @keyframes gradientText { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        h1, h2 { background: linear-gradient(90deg, red, rgb(255, 215, 0), rgb(0, 255, 13)); background-size: 200% 200%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: gradientText 3s ease infinite; }
+        h2 { opacity: 0; transform: scale(0.9); animation: fadeZoom 1.2s forwards; animation-delay: 0.3s; }
+        @keyframes fadeZoom { to { opacity: 1; transform: scale(1); } }
+        .nav-buttons a { color: white; text-decoration: none; padding: 8px 18px; margin: 0 6px; border-radius: 25px; font-size: 14px; font-weight: 500; transition: 0.3s; cursor: pointer; }
+        .nav-buttons a:hover, .nav-buttons a.active { background: red; color: white; transform: translateY(-2px); box-shadow: 0 6px 15px rgba(255,0,0,0.5); }
+        button, .program-btn, .btn-close-plan, .mix-btn, .join-now-btn, .cta-button, .send-btn { background: red; color: white; padding: 12px 25px; border: none; border-radius: 30px; font-size: 14px; font-weight: 600; cursor: pointer; transition: 0.3s; }
+        button:hover, .program-btn:hover, .btn-close-plan:hover, .mix-btn:hover, .join-now-btn:hover, .cta-button:hover, .send-btn:hover { background: #b30000; transform: translateY(-3px); box-shadow: 0 8px 20px rgba(255,0,0,0.5); }
+        .program-btn { background: transparent; color: red; border: 2px solid red; padding: 8px 20px; margin-top: 15px; }
+        .program-btn:hover { background: red; color: white; }
+        .join-now-btn, .cta-button { font-size: 1.1rem; padding: 14px 35px; box-shadow: 0 4px 15px rgba(255,0,0,0.3); }
+        header { background: #111; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; border-bottom: 1px solid rgba(255,0,0,0.3); }
+        header h1 { background: linear-gradient(135deg, red, #ffcc00); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-size: 1.8rem; }
+        .hero { text-align: center; padding: 100px 20px; background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80') center/cover; }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 1rem; }
+        .hero p { font-size: 1.3rem; margin-bottom: 2rem; }
+        .features { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; padding: 60px 20px; background: #0c0c0c; text-align: center; }
+        .feature { max-width: 280px; }
+        .feature .icon { font-size: 3rem; margin-bottom: 15px; }
+        .feature h3 { font-size: 1.5rem; margin-bottom: 10px; color: red; }
+        .testimonials { background: #0f0f0f; padding: 60px 20px; text-align: center; }
+        .testimonial-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; margin-top: 30px; }
+        .testimonial { background: #1a1a1a; padding: 25px; border-radius: 20px; max-width: 320px; border-left: 4px solid red; }
+        .testimonial p { font-style: italic; margin-bottom: 15px; }
+        .testimonial h4 { color: red; }
+        .cta-section { background: linear-gradient(135deg, #1a0000, #0a0a0a); padding: 70px 20px; text-align: center; border-top: 1px solid red; border-bottom: 1px solid red; }
+        .programs-section { padding: 60px 20px; background: #0d0d0d; display: none; }
+        .programs-section.active { display: block; }
+        .programs-container { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin-top: 30px; }
+        .program-card { background: #1a1a1a; padding: 30px 20px; border-radius: 20px; width: 260px; text-align: center; transition: 0.3s; border: 1px solid #2c2c2c; }
+        .program-card:hover { transform: translateY(-8px); box-shadow: 0 15px 30px rgba(255,0,0,0.3); border-color: red; }
+        .program-card h3 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+        .program-detail { display: none; margin: 40px 20px; background: #0f0f0f; border-radius: 32px; padding: 30px 25px; border: 1px solid rgba(255,0,0,0.3); box-shadow: 0 20px 35px rgba(0,0,0,0.6); animation: fadeSlideUp 0.5s ease-out; }
+        @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .detail-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; border-bottom: 2px solid red; margin-bottom: 25px; padding-bottom: 15px; }
+        .detail-header h2 { font-size: 2rem; margin: 0; background: linear-gradient(135deg, #fff, #ff4d4d); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .btn-close-plan { background: #2a2a2a; padding: 8px 20px; font-size: 0.85rem; border: 1px solid red; }
+        .program-image { width: 100%; max-height: 300px; object-fit: cover; border-radius: 24px; margin: 20px 0; border: 1px solid #333; }
+        .workout-block { background: #121212; border-radius: 24px; margin-bottom: 25px; overflow: hidden; border: 1px solid #2a2a2a; }
+        .workout-header { background: #1c1c1c; padding: 14px 20px; border-bottom: 1px solid #2c2c2c; display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; }
+        .workout-header h3 { font-size: 1.3rem; margin: 0; }
+        .focus-tag { background: #2a1a1a; color: red; padding: 4px 12px; border-radius: 30px; font-size: 0.7rem; font-weight: bold; }
+        .workout-table { width: 100%; border-collapse: collapse; }
+        .workout-table th { text-align: left; padding: 12px 12px 6px 20px; color: #aaa; font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; }
+        .workout-table td { padding: 10px 12px 10px 20px; border-top: 1px solid #222; color: #ececec; font-size: 0.85rem; }
+        .exercise-name { font-weight: 600; color: #ffb3b3; }
+        .prescription { font-family: monospace; font-weight: 500; color: #ff8c8c; }
+        .notes { color: #8f8faf; font-size: 0.75rem; }
+        .progression-box { background: #0a0a12; border-left: 5px solid red; padding: 15px 20px; border-radius: 20px; margin: 20px 0 10px; }
+        .mix-panel { background: #11161f; border-radius: 28px; padding: 25px; margin: 30px 20px; border: 1px solid red; }
+        .mix-options { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin: 20px 0; }
+        .mix-options label { background: #1e2a3a; padding: 10px 20px; border-radius: 40px; cursor: pointer; transition: 0.2s; }
+        .mix-options input { margin-right: 8px; }
+        .mix-result { background: #0c0f15; padding: 20px; border-radius: 24px; margin-top: 20px; }
+        .day-plan { margin-bottom: 20px; border-left: 3px solid red; padding-left: 15px; }
+        .pricing, .contact-section { padding: 60px 20px; background: #0d0d0d; text-align: center; display: none; }
+        .pricing.active-section, .contact-section.active-section { display: block; }
+        .pricing-table { overflow-x: auto; }
+        table { width: 100%; max-width: 1000px; margin: auto; border-collapse: collapse; background: #1a1a1a; border-radius: 20px; overflow: hidden; }
+        th, td { padding: 15px; text-align: center; }
+        thead { background: red; }
+        thead th { color: white; }
+        tbody tr { border-bottom: 1px solid #333; }
+        tbody tr:hover { background: #222; }
+        td:first-child { text-align: left; padding-left: 20px; }
+        .price-row td { font-weight: bold; font-size: 1.2rem; background: #111; }
+        .best { color: #2eff2e; font-weight: 800; }
+        .contact-info { background: #111; max-width: 600px; margin: 30px auto; padding: 30px; border-radius: 24px; border: 1px solid red; text-align: left; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; color: #ff9999; }
+        .form-group input, .form-group textarea { width: 100%; padding: 12px 15px; border-radius: 12px; border: 1px solid #333; background: #1a1a1a; color: white; font-family: inherit; font-size: 1rem; transition: 0.2s; }
+        .form-group input:focus, .form-group textarea:focus { outline: none; border-color: red; box-shadow: 0 0 5px red; }
+        .form-group textarea { resize: vertical; min-height: 100px; }
+        .send-btn { width: 100%; margin-top: 10px; }
+        .contact-details { text-align: center; margin-bottom: 25px; padding-bottom: 20px; border-bottom: 1px solid #2a2a2a; }
+        footer { padding: 25px; text-align: center; background: black; border-top: 1px solid red; }
+        .hidden-section { display: none; }
+        @media (max-width: 760px) { .workout-table th, .workout-table td { padding: 8px; } .detail-header h2 { font-size: 1.3rem; } .hero h1 { font-size: 2.2rem; } }
+    </style>
+</head>
+<body>
+<header>
+    <h1>OBLIVION</h1>
+    <nav class="nav-buttons">
+        <a id="navHome" class="active">Home</a>
+        <a id="navPrograms">Programs</a>
+        <a id="navPricing">Pricing</a>
+        <a id="navContact">Contact</a>
+    </nav>
+</header>
+
+<!-- HOME SECTION -->
+<div id="homeSection">
+    <section class="hero"><h1>Train Hard. Stay Strong.</h1><p>Your body deserves the best gym in town</p><button id="homeJoinBtn" class="join-now-btn">Join Now →</button></section>
+    <section class="features"><div class="feature"><div class="icon">🏋️</div><h3>State-of-the-art Equipment</h3><p>Premium machines, free weights, and functional training zones.</p></div><div class="feature"><div class="icon">👨‍🏫</div><h3>Expert Coaches</h3><p>Certified personal trainers to guide you every step.</p></div><div class="feature"><div class="icon">📅</div><h3>Flexible Hours</h3><p>Open 6am – 11pm, 7 days a week. Train on your schedule.</p></div><div class="feature"><div class="icon">🏆</div><h3>Results Driven</h3><p>Thousands of members achieved their goals with us.</p></div></section>
+    <section class="testimonials"><h2>What Our Members Say</h2><div class="testimonial-grid"><div class="testimonial"><p>“Best decision ever! Lost 15kg in 4 months and made real friends.”</p><h4>— Sarah M.</h4></div><div class="testimonial"><p>“The coaches push you to your limits. Love the community.”</p><h4>— Yassine R.</h4></div><div class="testimonial"><p>“Top equipment, clean facilities, and amazing atmosphere.”</p><h4>— Omar K.</h4></div></div></section>
+    <section class="cta-section"><h2>Ready to transform your life?</h2><p style="margin:20px 0;">Get a free trial session and a personalized plan.</p><button id="ctaJoinBtn" class="cta-button">Claim Your Free Trial →</button></section>
+</div>
+
+<!-- PROGRAMS SECTION -->
+<div id="programsSection" class="programs-section">
+    <h2 style="text-align:center;">Our Training Programs</h2>
+    <div class="programs-container">
+        <div class="program-card"><h3>Weight Training</h3><p>Build strength and muscle</p><button class="program-btn" data-program="weight">View Program</button></div>
+        <div class="program-card"><h3>Cardio</h3><p>Burn fat and improve stamina</p><button class="program-btn" data-program="cardio">View Program</button></div>
+        <div class="program-card"><h3>CrossFit</h3><p>High intensity workouts</p><button class="program-btn" data-program="crossfit">View Program</button></div>
+    </div>
+    <div style="text-align:center; margin-top:30px;"><button id="mixMatchBtn" class="mix-btn" style="background:#b30000; padding:14px 35px;">🔀 MIX & MATCH – Build Your Hybrid Week</button></div>
+
+    <!-- ========== WEIGHT TRAINING FULL WEEK (standardized headers) ========== -->
+    <div id="weightDetail" class="program-detail">
+        <div class="detail-header"><h2>🏋️ WEIGHT TRAINING · FULL WEEK (5 Days)</h2><button class="btn-close-plan close-detail" data-program="weight">✕ CLOSE</button></div>
+        <img class="program-image" src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Weight training">
+        <div style="margin-bottom:20px; border-left:3px solid red; padding-left:15px;">Upper/Lower split + accessory day · Progressive overload · Rest 2-3 min between heavy sets</div>
+        <!-- Monday Upper Strength -->
+        <div class="workout-block"><div class="workout-header"><h3>MONDAY · UPPER STRENGTH</h3><span class="focus-tag">Heavy compound</span></div>
+        <table class="workout-table"><thead><tr><th>EXERCISE</th><th>PRESCRIPTION</th><th>NOTES</th></tr></thead>
+        <tbody><tr><td class="exercise-name">Barbell Bench Press</td><td class="prescription">4x5</td><td class="notes">Arch back, control negative</td></tr>
+        <tr><td class="exercise-name">Bent Over Row (Barbell)</td><td class="prescription">4x5</td><td class="notes">Strict, squeeze shoulder blades</td></tr>
+        <tr><td class="exercise-name">Overhead Press (Barbell)</td><td class="prescription">3x6-8</td><td class="notes">Standing, no leg drive</td></tr>
+        <tr><td class="exercise-name">Weighted Pull Ups</td><td class="prescription">3x6-8</td><td class="notes">Add weight if bodyweight easy</td></tr>
+        <tr><td class="exercise-name">Dumbbell Curl</td><td class="prescription">3x8-10</td><td class="notes">Supination, full range</td></tr>
+        <tr><td class="exercise-name">Triceps Pushdown</td><td class="prescription">3x8-10</td><td class="notes">Lockout, avoid momentum</td></tr>
+        </tbody></table></div>
+        <!-- Tuesday Lower Strength -->
+        <div class="workout-block"><div class="workout-header"><h3>TUESDAY · LOWER STRENGTH</h3><span class="focus-tag">Squat & deadlift</span></div>
+        <table class="workout-table"><thead><tr><th>EXERCISE</th><th>PRESCRIPTION</th><th>NOTES</th></tr></thead>
+        <tbody><tr><td class="exercise-name">Barbell Back Squat</td><td class="prescription">4x5</td><td class="notes">Deep, brace core</td></tr>
+        <tr><td class="exercise-name">Romanian Deadlift (RDL)</td><td class="prescription">4x6</td><td class="notes">Hamstring stretch, keep back neutral</td></tr>
+        <tr><td class="exercise-name">Leg Press</td><td class="prescription">3x8-10</td><td class="notes">Slow negative, full depth</td></tr>
+        <tr><td class="exercise-name">Walking Lunges</td><td class="prescription">3x10/leg</td><td class="notes">Hold dumbbells, step long</td></tr>
+        <tr><td class="exercise-name">Standing Calf Raises</td><td class="prescription">4x10-12</td><td class="notes">Full stretch at bottom</td></tr>
+        <tr><td class="exercise-name">Hanging Leg Raise</td><td class="prescription">3x10-15</td><td class="notes">Core, avoid swinging</td></tr>
+        </tbody></table></div>
+        <!-- Wednesday Active Recovery -->
+        <div class="workout-block"><div class="workout-header"><h3>WEDNESDAY · ACTIVE RECOVERY</h3><span class="focus-tag">Restore & mobilize</span></div>
+        <table class="workout-table"><thead><tr><th>ACTIVITY</th><th>PRESCRIPTION</th><th>NOTES</th></tr></thead>
+        <tbody><tr><td class="exercise-name">Light cardio (jog, swim, bike)</td><td class="prescription">30 min</td><td class="notes">Heart rate 120-140 bpm</td></tr>
+        <tr><td class="exercise-name">Foam rolling & dynamic stretching</td><td class="prescription">15 min</td><td class="notes">Focus on sore areas</td></tr>
+        </tbody></table></div>
+        <!-- Thursday Upper Hypertrophy -->
+        <div class="workout-block"><div class="workout-header"><h3>THURSDAY · UPPER HYPERTROPHY</h3><span class="focus-tag">Volume 8-15 reps</span></div>
+        <table class="workout-table"><thead><tr><th>EXERCISE</th><th>PRESCRIPTION</th><th>NOTES</th></tr></thead>
+        <tbody><tr><td class="exercise-name">Incline Dumbbell Press</td><td class="prescription">4x10-12</td><td class="notes">Deep stretch, controlled</td></tr>
+        <tr><td class="exercise-name">Seated Cable Row (V-grip)</td><td class="prescription">4x10-12</td><td class="notes">Squeeze shoulder blades</td></tr>
+        <tr><td class="exercise-name">Lateral Raises (Dumbbell)</td><td class="prescription">4x12-15</td><td class="notes">Light weight, strict form</td></tr>
+        <tr><td class="exercise-name">Lat Pulldown (wide grip)</td><td class="prescription">3x10-12</td><td class="notes">Lean back slightly, pull to chest</td></tr>
+        <tr><td class="exercise-name">Chest Supported Row (machine)</td><td class="prescription">3x10-12</td><td class="notes">Isolate back, avoid momentum</td></tr>
+        <tr><td class="exercise-name">Barbell Curl</td><td class="prescription">3x10-12</td><td class="notes">Control negative, full supination</td></tr>
+        <tr><td class="exercise-name">Overhead Triceps Extension</td><td class="prescription">3x10-12</td><td class="notes">Elbows in, stretch at bottom</td></tr>
+        </tbody></table></div>
+        <!-- Friday Lower Hypertrophy -->
+        <div class="workout-block"><div class="workout-header"><h3>FRIDAY · LOWER HYPERTROPHY</h3><span class="focus-tag">Pump & glutes</span></div>
+        <table class="workout-table"><thead><tr><th>EXERCISE</th><th>PRESCRIPTION</th><th>NOTES</th></tr></thead>
+        <tbody><tr><td class="exercise-name">Front Squat (or Goblet)</td><td class="prescription">4x8-10</td><td class="notes">Upright torso, elbows high</td></tr>
+        <tr><td class="exercise-name">Leg Curl (lying/seated)</td><td class="prescription">4x12-15</td><td class="notes">Slow eccentric, squeeze</td></tr>
+        <tr><td class="exercise-name">Barbell Hip Thrust</td><td class="prescription">3x10-12</td><td class="notes">Squeeze glutes at top, hold 1 sec</td></tr>
+        <tr><td class="exercise-name">Leg Extension</td><td class="prescription">3x12-15</td><td class="notes">Last set: drop set (reduce weight)</td></tr>
+        <tr><td class="exercise-name">Seated Calf Raises</td><td class="prescription">4x15-20</td><td class="notes">Deep range, pause at bottom</td></tr>
+        <tr><td class="exercise-name">Plank</td><td class="prescription">3x45-60s</td><td class="notes">Core tight, no sagging</td></tr>
+        </tbody></table></div>
+        <div class="progression-box"><h4 style="color:red;">📈 PROGRESSION (Double Progression)</h4><p>Strength sets (4x5): add 2.5kg when all sets completed. Hypertrophy (8-15): hit top rep range then increase weight. Deload every 6-8 weeks.</p></div>
+    </div>
+
+    <!-- ========== CARDIO FULL WEEK (standardized headers) ========== -->
+    <div id="cardioDetail" class="program-detail">
+        <div class="detail-header"><h2>❤️ CARDIO · FULL WEEK (6 Days)</h2><button class="btn-close-plan close-detail" data-program="cardio">✕ CLOSE</button></div>
+        <img class="program-image" src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Cardio">
+        <div style="margin-bottom:20px; border-left:3px solid red; padding-left:15px;">HIIT · LISS · Steady state · Active recovery · Progress by reducing rest or adding time</div>
+        <div class="workout-block"><div class="workout-header"><h3>MONDAY · HIIT (High Intensity Interval)</h3><span class="focus-tag">Work:Rest 1:2</span></div>
+        <table class="workout-table"><thead><tr><th>EXERCISE</th><th>PRESCRIPTION</th><th>NOTES</th></tr></thead>
+        <tbody><tr><td class="exercise-name">Assault Bike Sprints</td><td class="prescription">8 rounds: 20s max / 40s rest</td><td class="notes">All-out, keep RPM high</td></tr>
+        <tr><td class="exercise-name">Burpees</td><td class="prescription">4 rounds: 20s work / 40s rest</td><td class="notes">Explosive, chest to ground</td></tr>
+        <tr><td class="exercise-name">Jumping Jacks (active recovery)</td><td class="prescription">4 rounds: 30s / 30s</td><td class="notes">Keep moving between sets</td></tr>
+        </tbody></table></div>
+        <div class="workout-block"><div class="workout-header"><h3>TUESDAY · STEADY STATE RUN</h3><span class="focus-tag">Endurance building</span></div>
+        <table class="workout-table"><thead><tr><th>EXERCISE</th><th>PRESCRIPTION</th><th>NOTES</th></tr></thead>
+        <tbody><tr><td class="exercise-name">Jogging (conversational pace)</td><td class="prescription">45-60 min</td><td class="notes">Heart rate ~140 bpm, flat terrain</td></tr>
+        <tr><td class="exercise-name">Incline Walk (treadmill)</td><td class="prescription">15 min cool-down</td><td class="notes">12% incline, 3.5 km/h</td></tr>
+        </tbody></table></div>
+        <div class="workout-block"><div class="workout-header"><h3>WEDNESDAY · ACTIVE RECOVERY</h3><span class="focus-tag">Light movement</span></div>
+        <table class="workout-table"><thead><tr><th>ACTIVITY</th><th>PRESCRIPTION</th><th>NOTES</th></tr></thead>
+        <tbody><tr><td class="exercise-name">Brisk walk or yoga flow</td><td class="prescription">30-40 min</td><td class="notes">Stretching, foam rolling</td></tr>
+        </tbody></table></div>
+        <div class="workout-block"><div class="workout-header"><h3>THURSDAY · INTERVAL SPRINTS (Track)</h3><span class="focus-tag">Speed development</span></div>
+        <table class="workout-table"><thead><tr><th>EXERCISE</th><th>PRESCRIPTION</th><th>NOTES</th></tr></thead>
+        <tbody><tr><td class="exercise-name">100m sprint / 45s walk rest</td><td class="prescription">8-10 reps</td><td class="notes">Focus on form, drive knees</td></tr>
+        <tr><td class="exercise-name">Stair Climber bursts</td><td class="prescription">6 rounds: 30s fast / 60s easy</td><td class="notes">Use handrails only for balance</td></tr>
+        </tbody></table></div>
+        <div class="workout-block"><div class="workout-header"><h3>FRIDAY · LONG CARDIO</h3><span class="focus-tag">Aerobic base</span></div>
+        <table class="workout-table"><thead><tr><th>EXERCISE</th><th>PRESCRIPTION</th><th>NOTES</th></tr></thead>
+        <tbody><tr><td class="exercise-name">Swimming / Cycling / Rowing</td><td class="prescription">50-70 min</td><td class="notes">Moderate intensity, maintain steady pace</td></tr>
+        </tbody></table></div>
+        <div class="workout-block"><div class="workout-header"><h3>SATURDAY · HIIT MIX (Full body)</h3><span class="focus-tag">Metabolic conditioning</span></div>
+        <table class="workout-table"><thead><tr><th>EXERCISE</th><th>PRESCRIPTION</th><th>NOTES</th></tr></thead>
+        <tbody><tr><td class="exercise-name">Jump rope (30s on / 30s off)</td><td class="prescription">10 min AMRAP</td><td class="notes">Double-unders if advanced</td></tr>
+        <tr><td class="exercise-name">Kettlebell swings + mountain climbers</td><td class="prescription">20 min circuit (40s work, 20s rest)</td><td class="notes">Alternate exercises every round</td></tr>
+        </tbody></table></div>
+        <div class="progression-box"><h4>📈 PROGRESSION</h4><p>Reduce rest in HIIT by 5 sec each week, or add 5 min to long cardio. Track resting heart rate.</p></div>
+    </div>
+
+    <!-- ========== CROSSFIT FULL WEEK (standardized headers) ========== -->
+    <div id="crossfitDetail" class="program-detail">
+        <div class="detail-header"><h2>🏆 CROSSFIT · FULL WEEK (5 Days)</h2><button class="btn-close-plan close-detail" data-program="crossfit">✕ CLOSE</button></div>
+        <img class="program-image" src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?ixlib=rb-4.0.3&auto=format&fit=crop&w=1469&q=80" alt="CrossFit">
+        <div style="margin-bottom:20px; border-left:3px solid red; padding-left:15px;">Daily WODs + strength component · Scale as needed</div>
+        <div class="workout-block"><div class="workout-header"><h3>MONDAY · OLYMPIC LIFTING + FRAN</h3><span class="focus-tag">Strength then Metcon</span></div>
+        <table class="workout-table"><thead><tr><th>PART</th><th>PRESCRIPTION</th><th>NOTES</th></tr></thead>
+        <tbody><tr><td class="exercise-name">Power Snatch</td><td class="prescription">5x3 (heavy but technique)</td><td class="notes">Work up to 70-80% of max</td></tr>
+        <tr><td class="exercise-name">WOD "Fran": Thrusters (42.5/30kg) + Pull-ups</td><td class="prescription">21-15-9 reps for time</td><td class="notes">Goal: under 7 min. Scale weight if needed</td></tr>
+        </tbody></table></div>
+        <div class="workout-block"><div class="workout-header"><h3>TUESDAY · GYMNASTICS EMOM</h3><span class="focus-tag">Every Minute on the Minute</span></div>
+        <table class="workout-table"><thead><tr><th>MINUTE</th><th>PRESCRIPTION</th><th>NOTES</th></tr></thead>
+        <tbody><tr><td class="exercise-name">1-5: Ring Dips</td><td class="prescription">8-12 reps</td><td class="notes">Strict or kipping, use band if needed</td></tr>
+        <tr><td class="exercise-name">6-10: Toes-to-Bar</td><td class="prescription">10 reps</td><td class="notes">Core control, keep kipping tight</td></tr>
+        <tr><td class="exercise-name">11-15: Box Jumps (24"/20")</td><td class="prescription">12 reps</td><td class="notes">Step down, avoid rebounding</td></tr>
+        </tbody></table></div>
+        <div class="workout-block"><div class="workout-header"><h3>WEDNESDAY · HEAVY METCON "GRACE"</h3><span class="focus-tag">Barbell cycling</span></div>
+        <table class="workout-table"><thead><tr><th>EXERCISE</th><th>PRESCRIPTION</th><th>NOTES</th></tr></thead>
+        <tbody><tr><td class="exercise-name">Grace: 30 Clean & Jerks (60/40 kg)</td><td class="prescription">For time</td><td class="notes">Goal sub 5 min. Use squat clean or power clean</td></tr>
+        <tr><td class="exercise-name">Farmers Walk (heavy dumbbells)</td><td class="prescription">4x50m (rest 90s)</td><td class="notes">Grip strength, upright posture</td></tr>
+        </tbody></table></div>
+        <div class="workout-block"><div class="workout-header"><h3>THURSDAY · ENDURANCE CHIPPER</h3><span class="focus-tag">Long workout</span></div>
+        <table class="workout-table"><thead><tr><th>EXERCISE</th><th>PRESCRIPTION</th><th>NOTES</th></tr></thead>
+        <tbody><tr><td class="exercise-name">Run 800m</td><td class="prescription">-</td><td class="notes">Pace yourself</td></tr>
+        <tr><td class="exercise-name">Air Squats</td><td class="prescription">50 reps</td><td class="notes">Full depth</td></tr>
+        <tr><td class="exercise-name">Sit-ups</td><td class="prescription">40 reps</td><td class="notes">Anchored or unanchored</td></tr>
+        <tr><td class="exercise-name">Push-ups</td><td class="prescription">30 reps</td><td class="notes">Chest to ground</td></tr>
+        <tr><td class="exercise-name">Burpees</td><td class="prescription">20 reps</td><td class="notes">Jump at top</td></tr>
+        <tr><td class="exercise-name">Run 800m</td><td class="prescription">For time</td><td class="notes">Finish strong</td></tr>
+        </tbody></table></div>
+        <div class="workout-block"><div class="workout-header"><h3>FRIDAY · HERO WOD "MURPH"</h3><span class="focus-tag">Memorial workout</span></div>
+        <table class="workout-table"><thead><tr><th>EXERCISE</th><th>PRESCRIPTION</th><th>NOTES</th></tr></thead>
+        <tbody><tr><td class="exercise-name">Run 1 mile (1.6 km)</td><td class="prescription">-</td><td class="notes">Start steady</td></tr>
+        <tr><td class="exercise-name">Pull-ups</td><td class="prescription">100 reps</td><td class="notes">Break into sets (e.g., 5-10 reps)</td></tr>
+        <tr><td class="exercise-name">Push-ups</td><td class="prescription">200 reps</td><td class="notes">Use knees if needed</td></tr>
+        <tr><td class="exercise-name">Air Squats</td><td class="prescription">300 reps</td><td class="notes">Keep form, go unbroken as long as possible</td></tr>
+        <tr><td class="exercise-name">Run 1 mile (1.6 km)</td><td class="prescription">For time (with optional weight vest)</td><td class="notes">Finish under 45 min for scaled</td></tr>
+        </tbody></table></div>
+        <div class="progression-box"><h4>📈 SCALING & PROGRESSION</h4><p>Reduce reps, weight, or time cap. Aim to improve your time each month. For Murph, partition reps (e.g., 5 pull-ups, 10 push-ups, 15 squats x 20 rounds).</p></div>
+    </div>
+
+    <!-- MIX & MATCH PANEL -->
+    <div id="mixPanel" class="mix-panel" style="display: none;">
+        <div class="detail-header"><h2>🔀 BUILD YOUR HYBRID WEEK</h2><button id="closeMixBtn" class="btn-close-plan">✕ CLOSE MIX</button></div>
+        <p>Select your main focus, and we'll generate a custom weekly plan mixing Weight Training, Cardio, and CrossFit.</p>
+        <div class="mix-options">
+            <label><input type="radio" name="focus" value="strength" checked> 💪 Strength Focus (3x weights + 2 cardio)</label>
+            <label><input type="radio" name="focus" value="cardio"> ❤️ Cardio Focus (4x cardio + 1 weights)</label>
+            <label><input type="radio" name="focus" value="crossfit"> 🏆 CrossFit Focus (3x WODs + 2 conditioning)</label>
+            <label><input type="radio" name="focus" value="balanced"> ⚖️ Balanced (2 weights, 2 cardio, 2 CrossFit)</label>
+        </div>
+        <button id="generateMixBtn" class="mix-btn">GENERATE MY WEEK</button>
+        <div id="mixResult" class="mix-result"><h3 style="color:red;">Your custom weekly plan</h3><div id="mixPlanContent">Click generate to see your hybrid schedule.</div></div>
+    </div>
+</div>
+
+<!-- PRICING SECTION -->
+<div id="pricingSection" class="pricing hidden-section">
+    <h2>Membership Plans</h2>
+    <div class="pricing-table">
+        <table>
+            <thead><tr><th>Plan</th><th>Monthly</th><th>Trimester</th><th>6 Months</th><th>Yearly</th></tr></thead>
+            <tbody>
+                <tr><td>Access to Gym</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr>
+                <tr><td>Cardio Zone</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr>
+                <tr><td>Weight Training</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr>
+                <tr><td>Personal Trainer</td><td>✖</td><td>✔</td><td>✔</td><td>✔</td></tr>
+                <tr class="price-row"><td>Price</td><td>300 MAD</td><td>800 MAD</td><td>1500 MAD</td><td class="best">3000 MAD</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- CONTACT SECTION WITH FORM -->
+<div id="contactSection" class="contact-section hidden-section">
+    <h2>Contact Us</h2>
+    <div class="contact-info">
+        <div class="contact-details"><p>📍 Fquih Ben Salah, BV Alal Ben Abdellah<br>Near to the Hospital of ZITOUNA</p><p>📞 06 12 87 38 11</p><p>✉️ info@obliviongym.ma</p><p>🕒 Mon - Sat: 8:00 - 22:00</p></div>
+        <form id="contactForm">
+            <div class="form-group"><label>Full Name *</label><input type="text" id="name" required placeholder="Your full name"></div>
+            <div class="form-group"><label>Age</label><input type="number" id="age" placeholder="Your age"></div>
+            <div class="form-group"><label>Phone Number *</label><input type="tel" id="phone" required placeholder="06 XX XX XX XX"></div>
+            <div class="form-group"><label>Email Address *</label><input type="email" id="email" required placeholder="you@example.com"></div>
+            <div class="form-group"><label>Your Question / Message *</label><textarea id="message" required placeholder="Tell us about your goals or any questions..."></textarea></div>
+            <button type="submit" class="send-btn">📧 Send Message</button>
+        </form>
+    </div>
+</div>
+
+<footer><p>📍 Fquih Ben Salah, BV Alal Ben Abdellah, Near to the Hospital of ZITOUNA  | 📞 06 12 87 38 11</p><p>© OBLIVION GYM — Unlock your strength</p></footer>
+
+<script>
+    (function() {
+        const homeSection = document.getElementById('homeSection');
+        const programsSection = document.getElementById('programsSection');
+        const pricingSection = document.getElementById('pricingSection');
+        const contactSection = document.getElementById('contactSection');
+        const weightDetail = document.getElementById('weightDetail');
+        const cardioDetail = document.getElementById('cardioDetail');
+        const crossfitDetail = document.getElementById('crossfitDetail');
+        const mixPanel = document.getElementById('mixPanel');
+        const allDetails = [weightDetail, cardioDetail, crossfitDetail];
+
+        const navHome = document.getElementById('navHome');
+        const navPrograms = document.getElementById('navPrograms');
+        const navPricing = document.getElementById('navPricing');
+        const navContact = document.getElementById('navContact');
+        const mixMatchBtn = document.getElementById('mixMatchBtn');
+        const closeMixBtn = document.getElementById('closeMixBtn');
+        const generateMixBtn = document.getElementById('generateMixBtn');
+        const homeJoinBtn = document.getElementById('homeJoinBtn');
+        const ctaJoinBtn = document.getElementById('ctaJoinBtn');
+
+        function hideAllSections() {
+            homeSection.style.display = 'none';
+            programsSection.classList.remove('active');
+            programsSection.style.display = 'none';
+            pricingSection.classList.remove('active-section');
+            pricingSection.style.display = 'none';
+            contactSection.classList.remove('active-section');
+            contactSection.style.display = 'none';
+        }
+        function hideAllDetails() { allDetails.forEach(d => { if(d) d.style.display = 'none'; }); if(mixPanel) mixPanel.style.display = 'none'; }
+        function showProgramDetail(detailElement) {
+            hideAllSections();
+            programsSection.style.display = 'block';
+            programsSection.classList.add('active');
+            hideAllDetails();
+            if(detailElement) detailElement.style.display = 'block';
+            detailElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            setActive(navPrograms);
+        }
+        function setActive(link) { document.querySelectorAll('.nav-buttons a').forEach(a => a.classList.remove('active')); link.classList.add('active'); }
+
+        navHome.addEventListener('click', () => { hideAllSections(); homeSection.style.display = 'block'; hideAllDetails(); setActive(navHome); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+        navPrograms.addEventListener('click', () => { hideAllSections(); programsSection.style.display = 'block'; programsSection.classList.add('active'); hideAllDetails(); setActive(navPrograms); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+        navPricing.addEventListener('click', () => { hideAllSections(); pricingSection.style.display = 'block'; pricingSection.classList.add('active-section'); hideAllDetails(); setActive(navPricing); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+        navContact.addEventListener('click', () => { hideAllSections(); contactSection.style.display = 'block'; contactSection.classList.add('active-section'); hideAllDetails(); setActive(navContact); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+        document.querySelectorAll('.program-btn[data-program]').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const prog = btn.getAttribute('data-program');
+                if(prog === 'weight') showProgramDetail(weightDetail);
+                else if(prog === 'cardio') showProgramDetail(cardioDetail);
+                else if(prog === 'crossfit') showProgramDetail(crossfitDetail);
+            });
+        });
+        document.querySelectorAll('.close-detail').forEach(close => {
+            close.addEventListener('click', (e) => {
+                const prog = close.getAttribute('data-program');
+                if(prog === 'weight') weightDetail.style.display = 'none';
+                else if(prog === 'cardio') cardioDetail.style.display = 'none';
+                else if(prog === 'crossfit') crossfitDetail.style.display = 'none';
+            });
+        });
+
+        mixMatchBtn.addEventListener('click', () => {
+            hideAllSections();
+            programsSection.style.display = 'block';
+            programsSection.classList.add('active');
+            hideAllDetails();
+            mixPanel.style.display = 'block';
+            mixPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            setActive(navPrograms);
+        });
+        closeMixBtn.addEventListener('click', () => { mixPanel.style.display = 'none'; });
+        generateMixBtn.addEventListener('click', () => {
+            const focus = document.querySelector('input[name="focus"]:checked').value;
+            let planHtml = '';
+            if (focus === 'strength') {
+                planHtml = `<div class="day-plan"><strong>Monday:</strong> Upper Strength (Bench, Row, OHP)</div><div class="day-plan"><strong>Tuesday:</strong> Lower Strength (Squat, RDL)</div><div class="day-plan"><strong>Wednesday:</strong> Active Recovery / 30 min jog</div><div class="day-plan"><strong>Thursday:</strong> Upper Hypertrophy (volume)</div><div class="day-plan"><strong>Friday:</strong> Lower Hypertrophy + 20 min HIIT bike</div><div class="day-plan"><strong>Saturday:</strong> Long cardio (45 min run)</div><div class="day-plan"><strong>Sunday:</strong> Rest</div>`;
+            } else if (focus === 'cardio') {
+                planHtml = `<div class="day-plan"><strong>Monday:</strong> HIIT sprints (20/40)</div><div class="day-plan"><strong>Tuesday:</strong> Steady run 50 min</div><div class="day-plan"><strong>Wednesday:</strong> Full body strength circuit (light weights)</div><div class="day-plan"><strong>Thursday:</strong> Interval sprints + rowing</div><div class="day-plan"><strong>Friday:</strong> Long swim/cycle 60 min</div><div class="day-plan"><strong>Saturday:</strong> Active recovery (yoga)</div><div class="day-plan"><strong>Sunday:</strong> Rest</div>`;
+            } else if (focus === 'crossfit') {
+                planHtml = `<div class="day-plan"><strong>Monday:</strong> Olympic lifting + Fran</div><div class="day-plan"><strong>Tuesday:</strong> Gymnastics EMOM</div><div class="day-plan"><strong>Wednesday:</strong> Heavy Metcon (Grace)</div><div class="day-plan"><strong>Thursday:</strong> Endurance chipper WOD</div><div class="day-plan"><strong>Friday:</strong> Hero WOD (Murph scaled)</div><div class="day-plan"><strong>Saturday:</strong> Active recovery / mobility</div><div class="day-plan"><strong>Sunday:</strong> Rest</div>`;
+            } else {
+                planHtml = `<div class="day-plan"><strong>Monday:</strong> Upper Strength (weights)</div><div class="day-plan"><strong>Tuesday:</strong> HIIT cardio (20 min) + Core</div><div class="day-plan"><strong>Wednesday:</strong> CrossFit WOD (short metcon)</div><div class="day-plan"><strong>Thursday:</strong> Lower Hypertrophy</div><div class="day-plan"><strong>Friday:</strong> Steady state cardio 40 min</div><div class="day-plan"><strong>Saturday:</strong> CrossFit endurance (Murph half)</div><div class="day-plan"><strong>Sunday:</strong> Rest</div>`;
+            }
+            document.getElementById('mixPlanContent').innerHTML = planHtml;
+        });
+
+        function goToContact() {
+            hideAllSections();
+            contactSection.style.display = 'block';
+            contactSection.classList.add('active-section');
+            hideAllDetails();
+            setActive(navContact);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            const contactInfo = document.querySelector('.contact-info');
+            if(contactInfo) { contactInfo.style.transition = 'box-shadow 0.3s'; contactInfo.style.boxShadow = '0 0 20px red'; setTimeout(() => { contactInfo.style.boxShadow = ''; }, 1000); }
+        }
+        homeJoinBtn.addEventListener('click', goToContact);
+        ctaJoinBtn.addEventListener('click', goToContact);
+
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('name').value.trim();
+                const phone = document.getElementById('phone').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const message = document.getElementById('message').value.trim();
+                if (!name || !phone || !email || !message) { alert("Please fill in all required fields (*)."); return; }
+                alert(`✅ Thank you ${name}!\n\nWe received your message:\n"${message.substring(0, 100)}${message.length>100 ? '...' : ''}"\n\nOne of our coaches will contact you at ${phone} or ${email} within 24 hours.`);
+                contactForm.reset();
+            });
+        }
+
+        homeSection.style.display = 'block';
+        programsSection.style.display = 'none';
+        pricingSection.style.display = 'none';
+        contactSection.style.display = 'none';
+        hideAllDetails();
+        setActive(navHome);
+    })();
+</script>
+</body>
+</html>

@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Prime Fitness | Weight Training Program</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0a0c12;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+      color: #f0f3f8;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* Main container to match site structure */
+    .app {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    /* header / nav placeholder - matches clean minimal style */
+    .site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 1.25rem;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #ffffff, #b0b8ff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .badge {
+      background: #2e3a46;
+      padding: 0.2rem 0.6rem;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: #b9e2ff;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      color: #cdd9f4;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: white;
+    }
+
+    /* program cards preview (exactly as your image: three cards) */
+    .programs-preview {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem;
+      margin-bottom: 3rem;
+      justify-content: space-between;
+    }
+
+    .program-card {
+      background: #11161f;
+      border-radius: 2rem;
+      padding: 1.8rem 1.5rem;
+      flex: 1;
+      min-width: 200px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: transform 0.2s ease, border-color 0.2s;
+      box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.3);
+    }
+
+    .program-card:hover {
+      border-color: rgba(100, 150, 255, 0.4);
+      transform: translateY(-4px);
+    }
+
+    .program-card h3 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .program-card p {
+      color: #9aa9c1;
+      margin-bottom: 1.4rem;
+      font-size: 0.95rem;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #3e4a5c;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: #cfdeff;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    .btn-outline:hover {
+      background: #2c3542;
+      border-color: #6c86b0;
+      color: white;
+    }
+
+    /* active program highlight (weight training active) */
+    .active-program {
+      border: 1px solid #3b6eff;
+      background: #121a28;
+      box-shadow: 0 0 0 1px rgba(59, 110, 255, 0.2);
+    }
+
+    /* main program section */
+    .program-detail {
+      margin-top: 2rem;
+      background: #0f131c;
+      border-radius: 2rem;
+      padding: 2rem 2rem 2.5rem;
+      border: 1px solid #1e2532;
+    }
+
+    .program-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    .program-sub {
+      font-size: 1.1rem;
+      color: #8e9fc3;
+      border-left: 3px solid #3b6eff;
+      padding-left: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    /* training layout */
+    .split-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .week-schedule {
+      background: #090c12;
+      border-radius: 1.5rem;
+      padding: 1.2rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .day-badge {
+      background: #1a212c;
+      padding: 0.5rem 1rem;
+      border-radius: 60px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #b9ceff;
+    }
+
+    .day-badge strong {
+      color: white;
+      font-weight: 700;
+    }
+
+    .workout-block {
+      background: #0c1018;
+      border-radius: 1.5rem;
+      margin-bottom: 1.8rem;
+      overflow: hidden;
+      border: 1px solid #1f2a36;
+    }
+
+    .workout-header {
+      background: #10161f;
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid #1f2a36;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .workout-header h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    .focus-tag {
+      font-size: 0.8rem;
+      background: #232a36;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      color: #bdd4ff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      text-align: left;
+      padding: 1rem 1rem 0.6rem 1.5rem;
+      font-weight: 600;
+      color: #9dafd4;
+      font-size: 0.8rem;
+      letter-spacing: 0.5px;
+    }
+
+    td {
+      padding: 0.8rem 1rem 0.8rem 1.5rem;
+      border-top: 1px solid #1a212e;
+      font-weight: 400;
+    }
+
+    .exercise-name {
+      font-weight: 500;
+      color: #f0f3fc;
+    }
+
+    .sets-reps {
+      color: #bfcef0;
+      font-family: monospace;
+      font-size: 0.9rem;
+    }
+
+    .notes {
+      color: #7789aa;
+      font-size: 0.8rem;
+    }
+
+    .progression-box {
+      background: #0b111b;
+      border-radius: 1.2rem;
+      padding: 1.5rem;
+      margin-top: 2rem;
+      border-left: 4px solid #3b6eff;
+    }
+
+    .progression-box h4 {
+      font-size: 1.2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .rule-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin-top: 1rem;
+      list-style: none;
+    }
+
+    .rule-list li {
+      flex: 1;
+      min-width: 180px;
+      background: #11161f;
+      padding: 0.9rem;
+      border-radius: 1rem;
+      font-size: 0.9rem;
+    }
+
+    hr {
+      border: none;
+      height: 1px;
+      background: #202633;
+      margin: 2rem 0 1rem;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #6a7c9e;
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 780px) {
+      .app {
+        padding: 1.2rem;
+      }
+      .program-detail {
+        padding: 1.2rem;
+      }
+      td, th {
+        padding-left: 1rem;
+        padding-right: 0.5rem;
+      }
+      .workout-header h2 {
+        font-size: 1.2rem;
+      }
+      .program-title {
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <!-- header same minimal style as your design -->
+  <div class="site-header">
+    <div class="logo-area">
+      <span class="logo">PRIME FITNESS</span>
+      <span class="badge">EST. 2025</span>
+    </div>
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#" style="color:white;">Programs</a>
+      <a href="#">Coaching</a>
+      <a href="#">Community</a>
+    </div>
+  </div>
+
+  <!-- EXACT program cards from your image: Weight Training / Cardio / CrossFit -->
+  <div class="programs-preview">
+    <div class="program-card active-program">
+      <h3>Weight Training</h3>
+      <p>Build strength and muscle</p>
+      <a href="#" class="btn-outline" style="background:#2c3b5c33; border-color:#3b6eff;">View Program</a>
+    </div>
+    <div class="program-card">
+      <h3>Cardio</h3>
+      <p>Burn fat and improve stamina</p>
+      <a href="#" class="btn-outline">View Program</a>
+    </div>
+    <div class="program-card">
+      <h3>CrossFit</h3>
+      <p>High intensity workouts</p>
+      <a href="#" class="btn-outline">View Program</a>
+    </div>
+  </div>
+
+  <!-- WEIGHT TRAINING DETAIL PROGRAM (Strength + Muscle Blueprint) -->
+  <div class="program-detail">
+    <div class="program-title">⚡ Strength & Muscle Blueprint</div>
+    <div class="program-sub">Upper/Lower 4-day split · Progressive overload · Science-based</div>
+
+    <!-- weekly schedule summary -->
+    <div class="week-schedule">
+      <span class="day-badge"><strong>Mon</strong> — Upper Strength</span>
+      <span class="day-badge"><strong>Tue</strong> — Lower Strength</span>
+      <span class="day-badge"><strong>Wed</strong> — Rest / Active recovery</span>
+      <span class="day-badge"><strong>Thu</strong> — Upper Hypertrophy</span>
+      <span class="day-badge"><strong>Fri</strong> — Lower Hypertrophy</span>
+      <span class="day-badge"><strong>Sat</strong> — Rest</span>
+      <span class="day-badge"><strong>Sun</strong> — Rest</span>
+    </div>
+
+    <div class="split-grid">
+      <!-- DAY 1 - UPPER STRENGTH -->
+      <div class="workout-block">
+        <div class="workout-header">
+          <h2>🔥 Day 1 · Upper Body (Strength)</h2>
+          <span class="focus-tag">Heavy compound · Low reps</span>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Exercise</th><th>Sets x Reps</th><th>Rest</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="exercise-name">Barbell Bench Press</td><td class="sets-reps">4 x 5</td><td>2-3 min</td><td class="notes">Heavy, controlled arch</td></tr>
+            <tr><td class="exercise-name">Bent Over Row (Barbell)</td><td class="sets-reps">4 x 5</td><td>2-3 min</td><td class="notes">Match bench weight</td></tr>
+            <tr><td class="exercise-name">Overhead Press (Barbell)</td><td class="sets-reps">3 x 6-8</td><td>90 sec</td><td class="notes">Strict press</td></tr>
+            <tr><td class="exercise-name">Weighted Pull Ups</td><td class="sets-reps">3 x 6-8</td><td>90 sec</td><td class="notes">Or lat pulldown</td></tr>
+            <tr><td class="exercise-name">Dumbbell Curl</td><td class="sets-reps">3 x 8-10</td><td>60 sec</td><td class="notes">Supination</td></tr>
+            <tr><td class="exercise-name">Triceps Pushdown</td><td class="sets-reps">3 x 8-10</td><td>60 sec</td><td class="notes">Lockout squeeze</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- DAY 2 - LOWER STRENGTH -->
+      <div class="workout-block">
+        <div class="workout-header">
+          <h2>🏋️ Day 2 · Lower Body (Strength)</h2>
+          <span class="focus-tag">Squat focus · Posterior chain</span>
+        </div>
+        <table>
+          <thead><tr><th>Exercise</th><th>Sets x Reps</th><th>Rest</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td class="exercise-name">Barbell Back Squat</td><td class="sets-reps">4 x 5</td><td>2-3 min</td><td class="notes">Depth first</td></tr>
+            <tr><td class="exercise-name">Romanian Deadlift (RDL)</td><td class="sets-reps">4 x 6</td><td>2 min</td><td class="notes">Hamstring stretch</td></tr>
+            <tr><td class="exercise-name">Leg Press</td><td class="sets-reps">3 x 8-10</td><td>90 sec</td><td class="notes">Slow negative</td></tr>
+            <tr><td class="exercise-name">Walking Lunges</td><td class="sets-reps">3 x 10/leg</td><td>60 sec</td><td class="notes">Core tight</td></tr>
+            <tr><td class="exercise-name">Standing Calf Raises</td><td class="sets-reps">4 x 10-12</td><td>60 sec</td><td class="notes">Full stretch</td></tr>
+            <tr><td class="exercise-name">Hanging Leg Raise</td><td class="sets-reps">3 x 10-15</td><td>60 sec</td><td class="notes">Core stability</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- DAY 4 - UPPER HYPERTROPHY -->
+      <div class="workout-block">
+        <div class="workout-header">
+          <h2>💪 Day 4 · Upper Body (Hypertrophy)</h2>
+          <span class="focus-tag">Volume · Pumps · 8-15 reps</span>
+        </div>
+        <table>
+          <thead><tr><th>Exercise</th><th>Sets x Reps</th><th>Rest</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td class="exercise-name">Incline Dumbbell Press</td><td class="sets-reps">4 x 10-12</td><td>75 sec</td><td class="notes">Deep stretch</td></tr>
+            <tr><td class="exercise-name">Seated Cable Row (V-grip)</td><td class="sets-reps">4 x 10-12</td><td>75 sec</td><td class="notes">Squeeze shoulder blades</td></tr>
+            <tr><td class="exercise-name">Lateral Raises</td><td class="sets-reps">4 x 12-15</td><td>45 sec</td><td class="notes">Light, strict form</td></tr>
+            <tr><td class="exercise-name">Lat Pulldown (wide grip)</td><td class="sets-reps">3 x 10-12</td><td>60 sec</td><td class="notes">Lean back slightly</td></tr>
+            <tr><td class="exercise-name">Chest Supported Row</td><td class="sets-reps">3 x 10-12</td><td>60 sec</td><td class="notes">Machine or DB</td></tr>
+            <tr><td class="exercise-name">Barbell Curl</td><td class="sets-reps">3 x 10-12</td><td>45 sec</td><td class="notes">Control negative</td></tr>
+            <tr><td class="exercise-name">Overhead Triceps Extension</td><td class="sets-reps">3 x 10-12</td><td>45 sec</td><td class="notes">Elbows in</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- DAY 5 - LOWER HYPERTROPHY -->
+      <div class="workout-block">
+        <div class="workout-header">
+          <h2>🦵 Day 5 · Lower Body (Hypertrophy)</h2>
+          <span class="focus-tag">Leg pump · Glute volume</span>
+        </div>
+        <table>
+          <thead><tr><th>Exercise</th><th>Sets x Reps</th><th>Rest</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td class="exercise-name">Front Squat (or Goblet)</td><td class="sets-reps">4 x 8-10</td><td>90 sec</td><td class="notes">Upright torso</td></tr>
+            <tr><td class="exercise-name">Leg Curl (lying/seated)</td><td class="sets-reps">4 x 12-15</td><td>60 sec</td><td class="notes">Slow eccentric</td></tr>
+            <tr><td class="exercise-name">Barbell Hip Thrust</td><td class="sets-reps">3 x 10-12</td><td>90 sec</td><td class="notes">Squeeze glutes hard</td></tr>
+            <tr><td class="exercise-name">Leg Extension</td><td class="sets-reps">3 x 12-15</td><td>45 sec</td><td class="notes">Last set: drop set</td></tr>
+            <tr><td class="exercise-name">Seated Calf Raises</td><td class="sets-reps">4 x 15-20</td><td>45 sec</td><td class="notes">Deep range</td></tr>
+            <tr><td class="exercise-name">Plank</td><td class="sets-reps">3 x 45-60s</td><td>45 sec</td><td class="notes">Core activation</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- PROGRESSION & RULES (Double progression system) -->
+    <div class="progression-box">
+      <h4>📈 How to get stronger every week · Double Progression</h4>
+      <p style="margin-bottom: 0.75rem; color:#b8c7ff;">For hypertrophy sets (8-15 reps): aim to hit the top end of rep range across all sets → then add weight.</p>
+      <ul class="rule-list">
+        <li>✅ <strong>Rep goal first</strong> — If 3x10, push to 11,11,10 then 11,11,11</li>
+        <li>✅ <strong>Then increase load</strong> — Add 2.5-5 lbs once you exceed rep target</li>
+        <li>✅ <strong>Strength sets (4x5)</strong> — Complete all sets with perfect form → add 5 lbs next session</li>
+        <li>✅ <strong>Deload every 6-8 weeks</strong> — Reduce weight by 40-50% for recovery week</li>
+      </ul>
+      <div style="margin-top: 1rem; font-size:0.85rem; background:#0a101a; border-radius: 1rem; padding: 0.8rem 1rem;">
+        ⚡ <strong>Nutrition & recovery:</strong> Eat in slight surplus (+200-300 kcal), 1.6-2.2g protein per kg bodyweight. Sleep 7-9h for actual muscle growth.
+      </div>
+    </div>
+
+    <!-- additional critical rules -->
+    <hr>
+    <div style="display: flex; flex-wrap: wrap; gap: 1.2rem; justify-content: space-between;">
+      <div style="flex:1; background:#0c101a; padding: 1rem; border-radius: 1rem;">
+        <span style="font-size:1.5rem;">🏆</span>
+        <h4 style="margin: 0.5rem 0 0.2rem;">Warm-up mandatory</h4>
+        <p style="font-size:0.85rem;">5 min light cardio + dynamic mobility (arm circles, leg swings, cat-cow).</p>
+      </div>
+      <div style="flex:1; background:#0c101a; padding: 1rem; border-radius: 1rem;">
+        <span style="font-size:1.5rem;">🧠</span>
+        <h4 style="margin: 0.5rem 0 0.2rem;">Form > Ego</h4>
+        <p style="font-size:0.85rem;">One ugly rep doesn't count. Control the negative, avoid momentum.</p>
+      </div>
+      <div style="flex:1; background:#0c101a; padding: 1rem; border-radius: 1rem;">
+        <span style="font-size:1.5rem;">📆</span>
+        <h4 style="margin: 0.5rem 0 0.2rem;">12-week commitment</h4>
+        <p style="font-size:0.85rem;">Stick to this Upper/Lower split for visible strength & muscle transformation.</p>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      🔁 Advanced option: add 1-2 cardio sessions (LISS) on rest days. Modify as needed, but keep progressive overload intact.
+    </div>
+  </div>
+
+  <!-- subtle footer to match site style -->
+  <div style="margin-top: 2.5rem; text-align: center; font-size: 0.75rem; border-top: 1px solid #181f2a; padding-top: 2rem; color:#5f7297;">
+    PRIME FITNESS — Intelligent programming for natural lifters. Train with purpose.
+  </div>
+</div>
+</body>
+</html>

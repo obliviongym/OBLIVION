@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Power Gym</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <STyle>
+    /* Keyframes for fade + slide */
+@keyframes titleAnimation {
+    0% {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    50% {
+        opacity: 0.5;
+        transform: translateY(10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Apply to all titles (H1, H2) */
+h1, h2 {
+    animation: titleAnimation 1.5s ease-out;
+}
+@keyframes gradientText {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+h1, h2 {
+    background: linear-gradient(90deg, red, rgb(255, 230, 0), rgb(0, 255, 13));
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientText 3s ease infinite;
+}
+h2 {
+    margin-top: -35px;
+    opacity: 0;
+    transform: scale(0.9);
+    animation: fadeZoom 1.2s forwards;
+    animation-delay: 0.3s; /* تأخير بسيط */
+}
+
+@keyframes fadeZoom {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+/* General Body */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background: #111;
+    color: white;
+}
+
+/* Navbar */
+header {
+    background: black;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-buttons a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 18px;
+    margin: 0 6px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+}
+
+.nav-buttons a:hover{
+    background: red;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(255,0,0,0.5);
+}
+
+/* Programs Section */
+.programs {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.programs h2 {
+    font-size: 36px;
+    margin-bottom: 30px;
+}
+
+/* Horizontal layout */
+.programs-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* Program Cards */
+.program-card {
+    background: #1a1a1a;
+    padding: 25px;
+    border-radius: 15px;
+    width: 250px;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+/* Hover effect */
+.program-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(255,0,0,0.4);
+}
+
+/* Buttons inside cards */
+.program-btn {
+    background: transparent;
+    color: red;
+    border: 2px solid red;
+    padding: 10px 22px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 15px;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s, transform 0.2s, box-shadow 0.3s;
+}
+
+.program-btn:hover {
+    background: red;
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255,0,0,0.5);
+}
+
+/* Scroll Animation Visible State */
+.program-card.visible {
+    opacity: 1;
+}
+
+/* Stagger delay */
+.program-card:nth-child(1).visible { transition-delay: 0.2s; }
+.program-card:nth-child(2).visible { transition-delay: 0.4s; }
+.program-card:nth-child(3).visible { transition-delay: 0.6s; }
+.program-card:nth-child(4).visible { transition-delay: 0.8s; }
+.program-card:nth-child(5).visible { transition-delay: 1s; }
+
+/* Footer */
+footer {
+    padding: 20px;
+    text-align: center;
+    background: black;
+    margin-top: 0px;
+}
+.pricing {
+    padding: 60px 20px;
+    background: #0d0d0d;
+    text-align: center;
+}
+.pricing h2 {
+    font-size: 36px;
+    margin-top: -25px;
+}
+
+.pricing-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.price-card {
+    background: #1a1a1a;
+    padding: 30px;
+    width: 260px;
+    border-radius: 15px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.price-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(255, 0, 0, 0.4);
+}
+
+.price-card h3 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.price {
+    font-size: 32px;
+    color: red;
+    margin: 20px 0;
+}
+
+.price-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+}
+
+.price-card ul li {
+    margin: 10px 0;
+    font-size: 14px;
+}
+
+.price-card button {
+    background: red;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+.price-card button:hover {
+    background: darkred;
+}
+
+/* Highlight popular plan */
+.price-card.popular {
+    border: 2px solid red;
+    transform: scale(1.05);
+}
+
+
+.pricing {
+    padding: 60px 20px;
+    background: #0d0d0d;
+    text-align: center;
+}
+
+.pricing h2 {
+    font-size: 36px;
+    margin-bottom: 30px;
+}
+
+.pricing-table {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    max-width: 900px;
+    margin: auto;
+    border-collapse: collapse;
+    background: #1a1a1a;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 15px;
+    text-align: center;
+}
+
+thead {
+    background: rgb(255, 0, 0);
+}
+
+thead th {
+    color: white;
+    font-size: 16px;
+}
+
+tbody tr {
+    border-bottom: 1px solid #333;
+}
+
+tbody tr:hover {
+    background: #222;
+}
+
+td:first-child {
+    text-align: left;
+    padding-left: 20px;
+}
+
+.price-row td {
+    font-weight: bold;
+    font-size: 18px;
+    background: #111;
+}
+
+.best {
+    color: rgb(43, 255, 0);
+    font-size: 20px;
+}
+.OBLIVION{
+    color: red; 
+}
+/* Membership Buttons Container */
+.membership-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+/* Membership Button */
+.membership-btn {
+    background: transparent;
+    color: white;
+    border: 2px solid red;
+    padding: 10px 24px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 
+        background 0.3s,
+        color 0.3s,
+        transform 0.2s,
+        box-shadow 0.3s;
+}
+
+/* Hover */
+.membership-btn:hover {
+    background: red;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255,0,0,0.5);
+}
+.contact {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.contact-form {
+    max-width: 400px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    font-family: inherit;
+}
+
+.contact-form textarea {
+    resize: none;
+    height: 80px;
+}
+
+</STyle>
+    <header>
+    <h1>OBLIVION</h1>
+    <nav class="nav-buttons">
+        <a href="gymproject.html">Home</a>
+        <a href="GYMPROGRAMS.html" class="active">Programs</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+<section id="contact" class="contact">
+    <h2>Contact Us</h2>
+
+    <form class="contact-form">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <input type="text" placeholder="Phone number" required>
+        <!-- Selected Plan -->
+        <input type="text" id="selected-plan" placeholder="Selected Plan" readonly>
+        <textarea placeholder="Your Message"></textarea>
+        <button type="submit" class="program-btn">Send</button>
+    </form>
+</section>
+<footer>
+    <p>📍 Fquih Ben Salah, BV Alal Ben Abdellah, Near to the Hospital of ZITOUNA | 📞 06 12 87 38 11</p>
+</footer>
+</body>
+</html>
+
+
